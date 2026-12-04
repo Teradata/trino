@@ -36,7 +36,7 @@ public class TestRewriteLowerFunction
                 VarcharType.VARCHAR,
                 new FunctionName("lower"),
                 List.of(variable));
-        boolean matches = rewriteLowerFunction.getPattern().match(lowerCall).findFirst().isPresent();
+        boolean matches = rewriteLowerFunction.getPattern().matches(lowerCall, null);
         assertThat(matches).isTrue();
     }
 
@@ -48,7 +48,7 @@ public class TestRewriteLowerFunction
                 VarcharType.VARCHAR,
                 new FunctionName("lower"),
                 List.of(variable));
-        boolean matches = rewriteLowerFunction.getPattern().match(lowerCall).findFirst().isPresent();
+        boolean matches = rewriteLowerFunction.getPattern().matches(lowerCall, null);
         assertThat(matches).isFalse();
     }
 
@@ -60,7 +60,7 @@ public class TestRewriteLowerFunction
                 VarcharType.VARCHAR,
                 new FunctionName("upper"),
                 List.of(variable));
-        boolean matches = rewriteLowerFunction.getPattern().match(upperCall).findFirst().isPresent();
+        boolean matches = rewriteLowerFunction.getPattern().matches(upperCall, null);
         assertThat(matches).isFalse();
     }
 
@@ -73,7 +73,7 @@ public class TestRewriteLowerFunction
                 VarcharType.VARCHAR,
                 new FunctionName("lower"),
                 List.of(variable1, variable2));
-        boolean matches = rewriteLowerFunction.getPattern().match(lowerCall).findFirst().isPresent();
+        boolean matches = rewriteLowerFunction.getPattern().matches(lowerCall, null);
         assertThat(matches).isFalse();
     }
 }

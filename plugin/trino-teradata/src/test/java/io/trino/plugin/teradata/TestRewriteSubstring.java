@@ -39,7 +39,7 @@ public class TestRewriteSubstring
                 VARCHAR,
                 new FunctionName("substring"),
                 List.of(value, start));
-        boolean matches = rewriteSubstring.getPattern().match(substringCall).findFirst().isPresent();
+        boolean matches = rewriteSubstring.getPattern().matches(substringCall, null);
         assertThat(matches).isTrue();
     }
 
@@ -54,7 +54,7 @@ public class TestRewriteSubstring
                 VARCHAR,
                 new FunctionName("substring"),
                 List.of(value, start, length));
-        boolean matches = rewriteSubstring.getPattern().match(substringCall).findFirst().isPresent();
+        boolean matches = rewriteSubstring.getPattern().matches(substringCall, null);
         assertThat(matches).isTrue();
     }
 
@@ -68,7 +68,7 @@ public class TestRewriteSubstring
                 VARCHAR,
                 new FunctionName("upper"),
                 List.of(value, start));
-        boolean matches = rewriteSubstring.getPattern().match(upperCall).findFirst().isPresent();
+        boolean matches = rewriteSubstring.getPattern().matches(upperCall, null);
         assertThat(matches).isFalse();
     }
 
@@ -81,7 +81,7 @@ public class TestRewriteSubstring
                 VARCHAR,
                 new FunctionName("substring"),
                 List.of(value));
-        boolean matches = rewriteSubstring.getPattern().match(substringCall).findFirst().isPresent();
+        boolean matches = rewriteSubstring.getPattern().matches(substringCall, null);
         assertThat(matches).isFalse();
     }
 
@@ -97,7 +97,7 @@ public class TestRewriteSubstring
                 VARCHAR,
                 new FunctionName("substring"),
                 List.of(value, start, length, extra));
-        boolean matches = rewriteSubstring.getPattern().match(substringCall).findFirst().isPresent();
+        boolean matches = rewriteSubstring.getPattern().matches(substringCall, null);
         assertThat(matches).isFalse();
     }
 
@@ -108,7 +108,7 @@ public class TestRewriteSubstring
                 VARCHAR,
                 new FunctionName("substring"),
                 List.of());
-        boolean matches = rewriteSubstring.getPattern().match(substringCall).findFirst().isPresent();
+        boolean matches = rewriteSubstring.getPattern().matches(substringCall, null);
         assertThat(matches).isFalse();
     }
 }
