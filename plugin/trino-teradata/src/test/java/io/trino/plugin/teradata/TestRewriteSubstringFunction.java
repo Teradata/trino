@@ -39,7 +39,7 @@ public class TestRewriteSubstringFunction
                 VARCHAR,
                 new FunctionName("substring"),
                 List.of(value, start));
-        boolean matches = rewriteSubstringFunction.getPattern().match(substringCall).findFirst().isPresent();
+        boolean matches = rewriteSubstringFunction.getPattern().matches(substringCall, null);
         assertThat(matches).isTrue();
     }
 
@@ -54,7 +54,7 @@ public class TestRewriteSubstringFunction
                 VARCHAR,
                 new FunctionName("substring"),
                 List.of(value, start, length));
-        boolean matches = rewriteSubstringFunction.getPattern().match(substringCall).findFirst().isPresent();
+        boolean matches = rewriteSubstringFunction.getPattern().matches(substringCall, null);
         assertThat(matches).isTrue();
     }
 
@@ -68,7 +68,7 @@ public class TestRewriteSubstringFunction
                 VARCHAR,
                 new FunctionName("substring"),
                 List.of(value, start));
-        boolean matches = rewriteSubstringFunction.getPattern().match(substringCall).findFirst().isPresent();
+        boolean matches = rewriteSubstringFunction.getPattern().matches(substringCall, null);
         assertThat(matches).isFalse();
     }
 
@@ -82,7 +82,7 @@ public class TestRewriteSubstringFunction
                 VARCHAR,
                 new FunctionName("lower"),
                 List.of(value, start));
-        boolean matches = rewriteSubstringFunction.getPattern().match(lowerCall).findFirst().isPresent();
+        boolean matches = rewriteSubstringFunction.getPattern().matches(lowerCall, null);
         assertThat(matches).isFalse();
     }
 
@@ -95,7 +95,7 @@ public class TestRewriteSubstringFunction
                 VARCHAR,
                 new FunctionName("substring"),
                 List.of(value));
-        boolean matches = rewriteSubstringFunction.getPattern().match(substringCall).findFirst().isPresent();
+        boolean matches = rewriteSubstringFunction.getPattern().matches(substringCall, null);
         assertThat(matches).isFalse();
     }
 
@@ -111,7 +111,7 @@ public class TestRewriteSubstringFunction
                 VARCHAR,
                 new FunctionName("substring"),
                 List.of(value, start, length, extra));
-        boolean matches = rewriteSubstringFunction.getPattern().match(substringCall).findFirst().isPresent();
+        boolean matches = rewriteSubstringFunction.getPattern().matches(substringCall, null);
         assertThat(matches).isFalse();
     }
 
@@ -122,7 +122,7 @@ public class TestRewriteSubstringFunction
                 VARCHAR,
                 new FunctionName("substring"),
                 List.of());
-        boolean matches = rewriteSubstringFunction.getPattern().match(substringCall).findFirst().isPresent();
+        boolean matches = rewriteSubstringFunction.getPattern().matches(substringCall, null);
         assertThat(matches).isFalse();
     }
 }

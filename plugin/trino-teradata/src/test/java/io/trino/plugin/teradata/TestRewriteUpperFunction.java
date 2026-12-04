@@ -36,7 +36,7 @@ public class TestRewriteUpperFunction
                 VarcharType.VARCHAR,
                 new FunctionName("upper"),
                 List.of(variable));
-        boolean matches = rewriteUpperFunction.getPattern().match(upperCall).findFirst().isPresent();
+        boolean matches = rewriteUpperFunction.getPattern().matches(upperCall, null);
         assertThat(matches).isTrue();
     }
 
@@ -48,7 +48,7 @@ public class TestRewriteUpperFunction
                 VarcharType.VARCHAR,
                 new FunctionName("upper"),
                 List.of(variable));
-        boolean matches = rewriteUpperFunction.getPattern().match(upperCall).findFirst().isPresent();
+        boolean matches = rewriteUpperFunction.getPattern().matches(upperCall, null);
         assertThat(matches).isFalse();
     }
 
@@ -60,7 +60,7 @@ public class TestRewriteUpperFunction
                 VarcharType.VARCHAR,
                 new FunctionName("lower"),
                 List.of(variable));
-        boolean matches = rewriteUpperFunction.getPattern().match(lowerCall).findFirst().isPresent();
+        boolean matches = rewriteUpperFunction.getPattern().matches(lowerCall, null);
         assertThat(matches).isFalse();
     }
 
@@ -73,7 +73,7 @@ public class TestRewriteUpperFunction
                 VarcharType.VARCHAR,
                 new FunctionName("upper"),
                 List.of(variable1, variable2));
-        boolean matches = rewriteUpperFunction.getPattern().match(upperCall).findFirst().isPresent();
+        boolean matches = rewriteUpperFunction.getPattern().matches(upperCall, null);
         assertThat(matches).isFalse();
     }
 
@@ -84,7 +84,7 @@ public class TestRewriteUpperFunction
                 VarcharType.VARCHAR,
                 new FunctionName("upper"),
                 List.of());
-        boolean matches = rewriteUpperFunction.getPattern().match(upperCall).findFirst().isPresent();
+        boolean matches = rewriteUpperFunction.getPattern().matches(upperCall, null);
         assertThat(matches).isFalse();
     }
 }
