@@ -99,7 +99,7 @@
         <dependency>
             <groupId>com.teradata.jdbc</groupId>
             <artifactId>terajdbc</artifactId>
-            <version>20.00.00.49</version>
+            <version>20.00.00.63</version>
             <scope>runtime</scope>
         </dependency>
 
