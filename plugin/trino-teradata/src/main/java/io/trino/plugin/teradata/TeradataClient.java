@@ -159,6 +159,7 @@ import static io.trino.plugin.jdbc.JdbcJoinPushdownUtil.implementJoinCostAware;
 import static io.trino.plugin.jdbc.JdbcMetadataSessionProperties.getDomainCompactionThreshold;
 import static io.trino.plugin.jdbc.PredicatePushdownController.CASE_INSENSITIVE_CHARACTER_PUSHDOWN;
 import static io.trino.plugin.jdbc.PredicatePushdownController.DISABLE_PUSHDOWN;
+import static io.trino.plugin.jdbc.PredicatePushdownController.FINITE_FLOATING_POINT_PUSHDOWN;
 import static io.trino.plugin.jdbc.PredicatePushdownController.FULL_PUSHDOWN;
 import static io.trino.plugin.jdbc.StandardColumnMappings.bigintColumnMapping;
 import static io.trino.plugin.jdbc.StandardColumnMappings.bigintWriteFunction;
@@ -1417,7 +1418,8 @@ public class TeradataClient
             // teradata float is 64 bit
             // trino double is 64 bit
             // teradata float / real / double precision all map to jdbc type float
-            case Types.REAL, Types.DOUBLE, Types.FLOAT -> Optional.of(doubleColumnMapping());
+            // Teradata FLOAT cannot store NaN or infinity, so half-open ranges (e.g. acctbal > 8000) are fully enforced remotely
+            case Types.REAL, Types.DOUBLE, Types.FLOAT -> Optional.of(doubleColumnMapping(FINITE_FLOATING_POINT_PUSHDOWN));
             case Types.NUMERIC, Types.DECIMAL -> numberMapping(typeHandle);
             case Types.CHAR -> Optional.of(charColumnMapping(typeHandle.requiredColumnSize(), deriveCaseSensitivity(typeHandle.caseSensitivity().orElse(null))));
             // see prior note on trino case sensitivity
